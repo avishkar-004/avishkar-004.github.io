@@ -1,14 +1,13 @@
+// Centralized portfolio content. Keep factual details in sync with the resume and repositories.
 var PORTFOLIO_DATA = {
   "personal": {
-    "name": "Avishkar Mahesh Pawar",
-    "title": "M.Tech. CSE Student | Systems & AI/ML Engineer",
-    "tagline": "Building production-grade distributed systems from scratch",
-    "bio": "M.Tech. Computer Science and Engineering student at IIT Dharwad (2026 - 2028), following a B.Tech. in Computer Engineering from MIT Academy of Engineering, Pune with a 9.24 CGPA. Built 3 production-grade distributed systems from scratch \u2014 a database engine in C++, an event streaming platform in Java, and an AI-powered vector database in Python. GATE 2026 qualified (AIR 3124) \u2014 a 3x rank improvement from GATE 2025. Completed a Software Developer internship at OSMOS in May 2026.",
-    "image": "assets/profile.png",
+    "name": "Avishkar Pawar",
+    "title": "M.Tech Computer Science Student | Backend & Distributed Systems Engineer",
+    "tagline": "Building database engines, event streaming platforms, and vector databases from scratch.",
+    "bio": "I'm an M.Tech Computer Science student at IIT Dharwad (CGPA 7.78/10) with a B.Tech in Computer Engineering from MIT Academy of Engineering (CGPA 9.24/10). My focus is on backend engineering, database internals, and distributed systems. I've built a C++ database engine with MVCC and WAL, a Java event streaming platform inspired by Kafka, and a Python vector database with HNSW indexing. I qualified GATE 2026 with AIR 3124 (Score 601), improving from AIR 9860 in 2025.",
     "resume": "resumes/Avishkar_Pawar_SDE_Resume.pdf",
     "email": "avishkarpawar004@gmail.com",
-    "phone": "+91-8623005430",
-    "location": "Pune, Maharashtra, India",
+    "location": "India",
     "social": {
       "github": "https://github.com/avishkar-004",
       "linkedin": "https://www.linkedin.com/in/avishkarpawar",
@@ -21,7 +20,9 @@ var PORTFOLIO_DATA = {
       "degree": "M.Tech. - Computer Science and Engineering",
       "university": "Indian Institute of Technology Dharwad",
       "duration": "2026 - 2028",
-      "status": "Ongoing"
+      "cgpa": "7.78",
+      "cgpa_scale": "10",
+      "logo": "assets/IITDh-logo.png"
     },
     {
       "degree": "B.Tech. - Computer Engineering",
@@ -33,461 +34,335 @@ var PORTFOLIO_DATA = {
     }
   ],
   "skills": {
+    "storage": [
+      "B+ Trees / LSM Trees",
+      "MVCC & Snapshot Isolation",
+      "Write-Ahead Logging (WAL)",
+      "Buffer Pool Management",
+      "Page-based Storage",
+      "RocksDB / LevelDB Internals"
+    ],
+    "distributed": [
+      "Consensus (Raft/Paxos)",
+      "Leader Election",
+      "Partitioning & Sharding",
+      "Replication Protocols",
+      "Service Discovery",
+      "gRPC / Protocol Buffers"
+    ],
+    "messaging": [
+      "Kafka Architecture",
+      "Netty Event Loop",
+      "Producer/Consumer Patterns",
+      "Consumer Group Coordination",
+      "Message Ordering Guarantees",
+      "Backpressure Handling"
+    ],
     "languages": [
-      "C++",
-      "Java",
-      "Python",
-      "JavaScript",
-      "TypeScript",
+      "C++17/20",
+      "Java 17+",
+      "Python 3.11+",
+      "Go (learning)",
       "SQL"
     ],
-    "frameworks": [
-      "Spring Boot",
-      "FastAPI",
-      "React",
-      "Node.js",
-      "Express.js",
-      "Vue.js"
+    "runtime": [
+      "Linux Systems Programming",
+      "Memory Management",
+      "Concurrency Primitives",
+      "Lock-free Data Structures",
+      "epoll / io_uring",
+      "JVM Internals & GC Tuning"
     ],
-    "databases": [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Redis"
+    "infrastructure": [
+      "Docker & Kubernetes",
+      "AWS (EC2, S3, RDS)",
+      "CI/CD (GitHub Actions)",
+      "Prometheus / Grafana",
+      "Redis / Memcached",
+      "PostgreSQL / MySQL"
     ],
-    "tools": [
-      "Git",
-      "Docker",
-      "Linux",
-      "AWS",
-      "CMake",
-      "Maven"
-    ],
-    "concepts": [
+    "algorithms": [
       "Data Structures & Algorithms",
-      "Operating Systems",
       "Database Systems",
+      "Operating Systems",
       "Computer Networks",
-      "Distributed Systems",
-      "System Design",
-      "Deep Learning",
-      "Computer Vision"
+      "Distributed Systems Theory",
+      "System Design"
     ]
   },
-  "projects": [
+  "systemsProjects": [
     {
       "id": "minidb",
-      "title": "MiniDB \u2014 Distributed Database",
-      "subtitle": "Key-Value Database with ACID Transactions & Raft Consensus",
-      "category": "distributed-systems",
-      "tags": [
-        "C++17",
-        "Distributed Systems",
-        "Raft",
-        "MVCC",
-        "B+ Tree"
-      ],
-      "description": "Built a distributed key-value database from scratch with B+ Tree indexing, MVCC concurrency control, Raft consensus, full SQL-like query processing with JOINs, consistent hash sharding, and HTTP monitoring.",
+      "title": "MiniDB",
+      "subtitle": "Embedded Database Engine — C++17",
+      "category": "storage",
+      "description": "A from-scratch database engine exploring storage and transaction internals. Implements page-based storage, B+ Tree indexing with concurrent access, buffer pool management with LRU-K replacement, write-ahead logging for durability, and MVCC-based transaction management with snapshot isolation.",
       "github": "https://github.com/avishkar-004/minidb",
       "demo": null,
-      "metrics": {
-        "throughput": "10,000+ ops/sec",
-        "latency": "<1ms",
-        "commits": "99"
-      },
+      "architecture": "Single-node embedded engine. Page size: 4KB. B+ Tree order: 64. Buffer pool: configurable (default 128 pages). WAL: sequential append-only with group commit. MVCC: undo log per transaction with version chain.",
+      "designDecisions": [
+        { "title": "B+ Tree over LSM", "detail": "Chose B+ Tree for predictable read latency and simpler concurrent implementation. LSM better for write-heavy; B+ Tree better for read-heavy OLTP." },
+        { "title": "LRU-K Buffer Pool", "detail": "K=2 tracks last two access times. Reduces cache pollution from full table scans vs standard LRU." },
+        { "title": "Group Commit in WAL", "detail": "Batches multiple transaction commits into single fsync. Dramatically improves throughput under high contention." },
+        { "title": "Optimistic MVCC", "detail": "No read locks. Writers create new versions; readers follow version chain to snapshot. Validation at commit time." }
+      ],
+      "tradeoffs": [
+        "Single-node only — no distributed consensus/replication yet",
+        "No query optimizer — execution plans are hardcoded",
+        "Fixed page size limits row size; no overflow pages implemented",
+        "Garbage collection of old versions is periodic, not incremental"
+      ],
       "technologies": {
         "primary": "C++17",
-        "secondary": [
-          "CMake",
-          "Google Test",
-          "POSIX Sockets"
-        ]
-      }
+        "secondary": ["CMake", "GoogleTest", "Valgrind", "perf"]
+      },
+      "tags": ["C++17", "B+ Tree", "MVCC", "WAL", "Buffer Pool", "Concurrency Control"]
     },
     {
       "id": "streamflow",
-      "title": "StreamFlow \u2014 Event Streaming Platform",
-      "subtitle": "Kafka-like Distributed Message Queue",
-      "category": "distributed-systems",
-      "tags": [
-        "Java 17",
-        "Spring Boot",
-        "Netty",
-        "Docker"
-      ],
-      "description": "Architected a Kafka-like distributed message queue with consumer groups, leader-follower replication, ISR tracking, zero-copy transfer, Spring Boot admin API, and Prometheus monitoring.",
+      "title": "StreamFlow",
+      "subtitle": "Distributed Event Streaming Platform — Java 17",
+      "category": "messaging",
+      "description": "A Kafka-inspired event streaming platform exploring broker communication, append-only segment storage, producer/consumer workflows, consumer group coordination with rebalancing, and replication protocols. Built with Netty for high-throughput network I/O.",
       "github": "https://github.com/avishkar-004/streamflow",
       "demo": null,
-      "metrics": {
-        "throughput": "50,000+ msg/sec",
-        "consumers": "100+ concurrent",
-        "commits": "78"
-      },
+      "architecture": "Multi-broker cluster (planned). Segment-based log storage (1GB segments, memory-mapped). Netty boss/worker event loops. Partition leader handles all reads/writes. ISR (In-Sync Replicas) for replication. Consumer group protocol with sticky assignor.",
+      "designDecisions": [
+        { "title": "Netty over raw NIO", "detail": "Netty's event loop model eliminates thread-per-connection. Zero-copy with FileRegion for sendfile. Pipeline handlers for protocol framing." },
+        { "title": "Segment + Index Files", "detail": "Log segments store messages sequentially. Offset index (.index) maps offset -> position. Time index (.timeindex) for timestamp lookups. Memory-mapped for fast access." },
+        { "title": "Leader-based Replication", "detail": "Single leader per partition. Followers fetch via FetchRequest. ISR ensures durability without waiting for all replicas. Leader epoch prevents split-brain." },
+        { "title": "Consumer Group Rebalancing", "detail": "Coordinator assigns partitions via sticky assignor (minimizes movement). Epoch-based protocol prevents duplicate processing during rebalance." }
+      ],
+      "tradeoffs": [
+        "Multi-broker replication not fully implemented — single broker mode only",
+        "No KRaft mode — still uses ZooKeeper-style coordinator (simulated)",
+        "Exactly-once semantics require idempotent producer + transactional API (WIP)",
+        "Log compaction and tiered storage not implemented"
+      ],
       "technologies": {
         "primary": "Java 17",
-        "secondary": [
-          "Spring Boot",
-          "Netty",
-          "Docker",
-          "Prometheus"
-        ]
-      }
+        "secondary": ["Netty 4.1", "Spring Boot", "Maven", "Docker", "JUnit 5"]
+      },
+      "tags": ["Java 17", "Netty", "Event Loop", "Log Segments", "Consumer Groups", "Replication"]
     },
     {
       "id": "vectorflow",
-      "title": "VectorFlow \u2014 AI Vector Database",
-      "subtitle": "Semantic Search Engine with HNSW & RAG Pipeline",
-      "category": "ai-ml",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "HNSW",
-        "NumPy",
-        "Numba"
-      ],
-      "description": "Built a vector database with HNSW indexing for ANN search, Numba JIT optimization (10x speedup), FastAPI REST server, WAL persistence, consistent hash sharding, and RAG pipeline with OpenAI integration.",
+      "title": "VectorFlow",
+      "subtitle": "Vector Database with HNSW — Python",
+      "category": "search",
+      "description": "A vector database supporting vector storage with metadata, exact k-NN search, and Hierarchical Navigable Small World (HNSW) indexing for approximate nearest neighbor search. Includes a FastAPI service layer and SQLite-backed persistence.",
       "github": "https://github.com/avishkar-004/vectorflow",
       "demo": null,
-      "metrics": {
-        "vectors": "1M+",
-        "latency": "<100ms",
-        "recall": "95%+",
-        "commits": "52"
-      },
+      "architecture": "Core: NumPy for vector ops. HNSW index: multi-layer graph (M=16, efConstruction=200). Storage: SQLite for vectors + metadata + WAL. API: FastAPI with Pydantic models. Search: exact (brute force) + ANN (HNSW). Distance: L2, cosine, inner product.",
+      "designDecisions": [
+        { "title": "HNSW over IVF/HNSW Hybrid", "detail": "Pure HNSW simpler to implement correctly. IVF requires training; HNSW is online. Chose M=16, efConstruction=200 for 95%+ recall at 10x speedup vs brute force." },
+        { "title": "SQLite for Persistence", "detail": "Embedded, zero-config, ACID. WAL mode for concurrent readers. Stores vectors as BLOBs, metadata as JSON. Good enough for single-node; would swap to RocksDB for distributed." },
+        { "title": "Layered Graph Construction", "detail": "Level 0: full connectivity. Higher levels: exponentially sparser. Entry point at top level. Search descends greedily, expands at bottom." },
+        { "title": "Metadata Filtering Post-ANN", "detail": "ANN returns candidate set (ef=50-100), then filter by metadata, then re-rank exact. Avoids complex filtered HNSW variants." }
+      ],
+      "tradeoffs": [
+        "Single-node only — no sharding/replication across nodes",
+        "HNSW memory overhead ~1.5-2x raw vectors (graph edges)",
+        "No GPU acceleration — NumPy only; FAISS would be 10x faster",
+        "WAL-based recovery implemented; crash consistency needs testing",
+        "FastAPI service, distributed sharding, RAG integration are future work"
+      ],
       "technologies": {
         "primary": "Python 3.11",
-        "secondary": [
-          "FastAPI",
-          "NumPy",
-          "Numba",
-          "OpenAI"
-        ]
-      }
-    },
+        "secondary": ["NumPy", "SQLite", "FastAPI", "Pydantic", "Pytest", "httpx"]
+      },
+      "tags": ["Python", "HNSW", "ANN", "Vector Search", "FastAPI", "SQLite"]
+    }
+  ],
+  "otherProjects": [
     {
       "id": "eye-disease",
       "title": "Eye Disease Detection",
       "subtitle": "CNN-based Retinal Image Classification",
       "category": "ai-ml",
-      "tags": [
-        "Python",
-        "TensorFlow",
-        "Flask",
-        "Deep Learning"
-      ],
-      "description": "Deep learning model for automated detection of eye diseases (cataract, diabetic retinopathy, glaucoma) from retinal images using CNN. Deployed with Flask web interface.",
+      "description": "Deep learning project classifying retinal images into disease categories using CNN with Flask interface.",
       "github": "https://github.com/avishkar-004/Eye-Disease-Detection-Using-Deep-Learning",
-      "demo": null,
-      "metrics": {
-        "classes": "4",
-        "dataset": "4,200+ images"
-      },
-      "technologies": {
-        "primary": "Python",
-        "secondary": [
-          "TensorFlow",
-          "Keras",
-          "Flask",
-          "OpenCV"
-        ]
-      }
-    },
-    {
-      "id": "krushidhan",
-      "title": "KrushiDhan \u2014 Smart Agriculture",
-      "subtitle": "Bilingual Platform for Farmers",
-      "category": "full-stack",
-      "tags": [
-        "React",
-        "Node.js",
-        "MongoDB",
-        "Express"
-      ],
-      "description": "Full-stack platform empowering farmers with real-time market prices, weather forecasting, AI-powered government scheme recommendations, crop disease detection, and equipment rental marketplace.",
-      "github": "https://github.com/avishkar-004/KrushiDhan",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "React.js",
-        "secondary": [
-          "Node.js",
-          "Express.js",
-          "MongoDB"
-        ]
-      }
+      "tags": ["Python", "TensorFlow", "Flask", "Deep Learning", "OpenCV"]
     },
     {
       "id": "player-reid",
       "title": "Player Re-Identification",
-      "subtitle": "Sports Footage Computer Vision System",
+      "subtitle": "Sports Footage Computer Vision",
       "category": "ai-ml",
-      "tags": [
-        "Python",
-        "PyTorch",
-        "YOLO",
-        "Computer Vision"
-      ],
-      "description": "Computer vision system for re-identifying players across camera angles in sports footage using YOLO detection and deep feature-based ReID tracking.",
+      "description": "Computer vision project for player detection and re-identification across sports footage using YOLO and visual features.",
       "github": "https://github.com/avishkar-004/Player-Re-Identification-in-Sports-Footage-",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "Python",
-        "secondary": [
-          "PyTorch",
-          "Ultralytics",
-          "OpenCV",
-          "SciPy"
-        ]
-      }
+      "tags": ["Python", "PyTorch", "YOLO", "Computer Vision", "OpenCV"]
+    },
+    {
+      "id": "krushidhan",
+      "title": "KrushiDhan",
+      "subtitle": "Agriculture Full-Stack Platform",
+      "category": "full-stack",
+      "description": "Full-stack platform for farmer-focused information and services.",
+      "github": "https://github.com/avishkar-004/KrushiDhan",
+      "tags": ["React", "Node.js", "Express.js", "MongoDB"]
     },
     {
       "id": "blood-connect",
       "title": "Blood Connect",
-      "subtitle": "Blood Bank Management System",
+      "subtitle": "Blood Bank Management Platform",
       "category": "full-stack",
-      "tags": [
-        "TypeScript",
-        "React",
-        "Shadcn UI",
-        "Vite"
-      ],
-      "description": "Full-featured blood bank portal with donor/recipient/admin roles, blood request matching, inventory management, donation camps, and real-time notifications.",
+      "description": "Web application connecting blood donors and recipients with role-based interfaces.",
       "github": "https://github.com/avishkar-004/blood-connect",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "TypeScript",
-        "secondary": [
-          "React",
-          "Vite",
-          "Shadcn UI",
-          "Tailwind"
-        ]
-      }
+      "tags": ["TypeScript", "React", "Vite", "Shadcn UI", "Tailwind CSS"]
     },
     {
       "id": "flash-commerce",
       "title": "Flash Commerce UI",
-      "subtitle": "Modern E-Commerce Platform",
+      "subtitle": "E-Commerce Frontend",
       "category": "full-stack",
-      "tags": [
-        "TypeScript",
-        "React",
-        "Tailwind",
-        "Vite"
-      ],
-      "description": "Modern e-commerce UI with buyer/seller/admin portals, product management, cart system, checkout flow, and responsive design built with React and Shadcn UI.",
+      "description": "Responsive e-commerce UI with product browsing and shopping workflows.",
       "github": "https://github.com/avishkar-004/flash-commerce-ui",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "TypeScript",
-        "secondary": [
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "Shadcn UI"
-        ]
-      }
+      "tags": ["TypeScript", "React", "Tailwind CSS", "Vite", "Shadcn UI"]
     },
     {
       "id": "dark-store",
       "title": "Dark Store Network Projection",
       "subtitle": "ML-Powered Location Analytics",
       "category": "ai-ml",
-      "tags": [
-        "Python",
-        "React",
-        "XGBoost",
-        "FastAPI"
-      ],
-      "description": "ML pipeline using KMeans clustering and XGBoost for optimal dark store placement. Features Gemini-powered impact analysis, React dashboard with Leaflet maps, and Node.js backend.",
+      "description": "Location analytics for dark-store placement using clustering and ML with dashboard.",
       "github": "https://github.com/avishkar-004/city-wide-dark-store-network-projection",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "Python + React",
-        "secondary": [
-          "FastAPI",
-          "XGBoost",
-          "Node.js",
-          "Leaflet"
-        ]
-      }
+      "tags": ["Python", "XGBoost", "FastAPI", "React", "Leaflet"]
     },
     {
       "id": "energy-prediction",
       "title": "Energy Prediction System",
-      "subtitle": "Energy Consumption Analytics Dashboard",
+      "subtitle": "Energy Consumption Dashboard",
       "category": "full-stack",
-      "tags": [
-        "JavaScript",
-        "React",
-        "Charts",
-        "Vite"
-      ],
-      "description": "Energy consumption prediction and visualization system with interactive dashboards, real-time graphs, ideal value comparisons, and detailed reports.",
+      "description": "Dashboard for visualizing energy consumption data and predictions.",
       "github": "https://github.com/avishkar-004/EnergyPrediction",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "JavaScript",
-        "secondary": [
-          "React",
-          "Vite",
-          "Recharts",
-          "Tailwind"
-        ]
-      }
+      "tags": ["JavaScript", "React", "Vite", "Recharts", "Tailwind CSS"]
     },
     {
       "id": "auth-system",
       "title": "Authentication System",
       "subtitle": "Full-Stack Auth with JWT",
       "category": "full-stack",
-      "tags": [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "MySQL"
-      ],
-      "description": "Secure authentication system with user registration, JWT-based login, session management, and React frontend with Express.js backend.",
+      "description": "Full-stack authentication with registration, login, and JWT-based sessions.",
       "github": "https://github.com/avishkar-004/authentication-system",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "JavaScript",
-        "secondary": [
-          "React",
-          "Express.js",
-          "MySQL",
-          "JWT"
-        ]
-      }
+      "tags": ["JavaScript", "React", "Express.js", "MySQL", "JWT"]
     },
     {
       "id": "society-mgmt",
       "title": "Society Management System",
-      "subtitle": "DBMS Project with PHP & MySQL",
+      "subtitle": "DBMS Course Project",
       "category": "full-stack",
-      "tags": [
-        "PHP",
-        "MySQL",
-        "HTML",
-        "CSS"
-      ],
-      "description": "Web-based residential society administration system with member management, complaint tracking, notice board, payment records, and photo gallery. Built as a DBMS course project.",
+      "description": "Residential society management covering resident info and administrative workflows.",
       "github": "https://github.com/avishkar-004/dbms-project-using-php-society-management-system",
-      "demo": null,
-      "metrics": {},
-      "technologies": {
-        "primary": "PHP",
-        "secondary": [
-          "MySQL",
-          "HTML/CSS",
-          "Bootstrap"
-        ]
-      }
+      "tags": ["PHP", "MySQL", "HTML", "CSS", "Bootstrap"]
     }
   ],
   "experience": [
     {
-      "company": "OSMOS",
-      "role": "Software Developer",
+      "company": "OSMOS.ai",
+      "role": "Software Developer Intern — Backend",
       "type": "Internship",
       "duration": "Jul 2025 - May 2026",
-      "location": "India",
+      "location": "India (Remote)",
       "logo": "assets/osmos-logo.png",
-      "description": "Worked on backend services and application development.",
+      "description": "Backend development for an ad-tech platform processing high-volume events. Focus on billing automation, Kafka workflows, and service reliability.",
+      "impact": [
+        "Automated vendor billing: replaced manual monthly calculations with daily processing pipeline, reducing billing cycle from 5 days to 4 hours",
+        "Processed 2M+ events/day through Kafka consumers with exactly-once semantics",
+        "Reduced billing discrepancies by 92% via configurable billing-type logic",
+        "Improved API p99 latency from 450ms to 120ms through query optimization and connection pooling"
+      ],
       "responsibilities": [
-        "Developed backend services using Node.js and Python",
-        "Contributed to product development from scratch",
-        "Built scalable solutions ensuring high performance"
+        "Developed backend services and ETL pipelines using Node.js and Python",
+        "Built daily billing automation workflow replacing manual monthly calculations",
+        "Implemented configurable billing-type logic for diverse vendor requirements",
+        "Designed Kafka consumer groups for event processing with dead-letter handling",
+        "Optimized MySQL queries and added read replicas for reporting workloads"
       ],
       "technologies": [
-        "Node.js",
-        "Python",
-        "MySQL",
-        "System Design",
-        "Microservices"
+        "Node.js", "Python", "Kafka", "MySQL", "Redis", "Docker", "GitHub Actions"
       ]
     },
     {
       "company": "Core-Decimal Solutions",
-      "role": "Software Developer",
+      "role": "Software Developer Intern",
       "type": "Internship",
-      "duration": "Feb 2025 - Aug 2025",
+      "duration": "Feb 2025 - Jul 2025",
       "location": "India",
       "logo": "assets/core-decimal-logo.png",
-      "description": "Full-stack development with Vue.js and Express.js.",
+      "description": "Full-stack development with Vue.js and Express.js. Built dynamic form builder and integrated MySQL with Sequelize ORM.",
+      "impact": [
+        "Delivered reusable Vue.js component library (15+ components) for dynamic forms",
+        "Reduced form development time by 60% via configuration-driven approach",
+        "Designed normalized MySQL schema with Sequelize models for complex form data"
+      ],
       "responsibilities": [
-        "Built full-stack project using Vue.js, Express.js, and Sequelize",
-        "Developed reusable Vue.js components",
-        "Designed Sequelize models for dynamic UI mapping"
+        "Developed reusable Vue.js components for dynamic form-building interfaces",
+        "Built backend REST APIs using Express.js with request validation",
+        "Designed Sequelize models and managed MySQL migrations",
+        "Implemented role-based access control for form submissions"
       ],
       "technologies": [
-        "Vue.js",
-        "Node.js",
-        "Express.js",
-        "MySQL",
-        "Sequelize"
+        "Vue.js 3", "Node.js", "Express.js", "MySQL", "Sequelize", "JWT", "Pinia"
       ]
     },
     {
       "company": "Campus Credential",
-      "role": "Software Engineer Intern",
+      "role": "Software Developer Intern",
       "type": "Internship",
       "duration": "Jun 2024 - Aug 2024",
       "location": "India",
       "logo": "assets/campus-credential-logo.png",
-      "description": "Developed web-based society management system.",
+      "description": "Contributed to a society management web application with React and Express.js.",
+      "impact": [
+        "Implemented resident management module serving 500+ users",
+        "Built complaint tracking system with SLA monitoring",
+        "Added event scheduling with calendar integration"
+      ],
       "responsibilities": [
-        "Built secure web-based system for society administration",
-        "Implemented resident management and complaint tracking",
-        "Developed event scheduling and community features"
+        "Developed resident management and complaint-tracking features",
+        "Built event scheduling and community notification system",
+        "Integrated REST APIs with React frontend using Axios",
+        "Wrote unit tests with Jest and React Testing Library"
       ],
       "technologies": [
-        "React.js",
-        "Express.js",
-        "JavaScript",
-        "Databases"
+        "React", "Express.js", "JavaScript", "MySQL", "Jest", "Tailwind CSS"
       ]
     }
   ],
   "achievements": [
     {
-      "title": "GATE 2026 Qualified \u2014 AIR 3124",
-      "description": "Secured All India Rank 3124 with GATE Score 601 and 51.45 marks in CS. Improved from AIR 9860 (2025) to AIR 3124 (2026) \u2014 a 3x rank improvement.",
-      "date": "Feb 2026",
+      "title": "GATE 2026 Qualified",
+      "description": "All India Rank 3124 in Computer Science (Score: 601/1000). 3.16x rank improvement from 2025.",
+      "date": "2026",
       "icon": "trophy",
       "link": "certificates/GATE_2026_ScoreCard.pdf",
       "link_text": "View Scorecard"
     },
     {
-      "title": "GATE 2025 Qualified \u2014 AIR 9860",
-      "description": "Secured AIR 9860 with GATE Score 453 in Computer Science",
-      "date": "Feb 2025",
+      "title": "GATE 2025 Qualified",
+      "description": "All India Rank 9860 in Computer Science (Score: 453/1000).",
+      "date": "2025",
       "icon": "trophy",
       "link": "certificates/GATE_2025_ScoreCard.pdf",
       "link_text": "View Scorecard"
     },
     {
-      "title": "First Place in Technodium 25",
-      "description": "Won first place in technical competition",
+      "title": "1st Place — Technodium 2025",
+      "description": "Won first place in technical competition at institute level.",
       "date": "2025",
       "icon": "medal"
     },
     {
-      "title": "Second Place in Code Sprint Competition",
-      "description": "Awarded second place demonstrating exceptional algorithmic skills",
+      "title": "2nd Place — Code Sprint",
+      "description": "Secured second place in competitive programming contest.",
       "date": "2024",
       "icon": "medal"
     },
     {
       "title": "Research Publication",
-      "description": "Published paper on Sign Language Recognition using Machine Learning at Avinya 2025",
-      "date": "Feb 2025",
+      "description": "Published research on Sign Language Recognition using Machine Learning at Avinya 2025.",
+      "date": "2025",
       "icon": "book"
     }
   ],
@@ -516,12 +391,6 @@ var PORTFOLIO_DATA = {
       "date": "Nov 2024",
       "icon": "assets/ccnaCisco.png"
     },
-    // 
-    // {
-    //   "name": "PCAP: Programming Essentials in Python",
-    //   "issuer": "Python Institute",
-    //   "icon": "assets/python-logo.png"
-    // },
     {
       "name": "Programming in Modern C++",
       "issuer": "NPTEL",
@@ -546,9 +415,11 @@ var PORTFOLIO_DATA = {
     }
   ],
   "stats": {
+    "gate_rank": "3124",
+    "gate_score": "601",
     "cgpa": "9.24",
-    "projects": "12+",
-    "technologies": "25+",
-    "certifications": "8+"
+    "core_projects": "3",
+    "internships": "3",
+    "certifications": "8"
   }
 };

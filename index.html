@@ -3,371 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Avishkar Pawar — Systems Engineer specializing in Distributed Systems, Database Internals, and AI/ML. GATE 2026 qualified with AIR 3124. Building production-grade systems from scratch.">
-  <meta name="keywords" content="Avishkar Pawar, Distributed Systems, Database Internals, AI/ML, C++, Java, Python, Software Engineer, Backend Engineer, GATE 2026">
+  <meta name="description" content="Avishkar Pawar is an M.Tech Computer Science student at IIT Dharwad focused on backend engineering, database internals, and distributed systems.">
+  <meta name="keywords" content="Avishkar Pawar, Distributed Systems, Database Internals, Backend Engineer, C++, Java, Python, Systems Programming, GATE 2026">
   <meta name="author" content="Avishkar Pawar">
-  <meta name="theme-color" content="#3A8F85">
+  <meta name="theme-color" content="#f7f8fa">
   <meta name="color-scheme" content="light dark">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Avishkar Pawar — Systems & AI/ML Engineer">
-  <meta property="og:description" content="M.Tech. Computer Science and Engineering student at IIT Dharwad building production-grade distributed systems, databases, and AI/ML infrastructure from scratch.">
-  <meta property="og:image" content="https://avishkar-004.github.io/assets/profile.png">
+  <meta property="og:title" content="Avishkar Pawar | M.Tech Computer Science, IIT Dharwad">
+  <meta property="og:description" content="M.Tech Computer Science student at IIT Dharwad focused on backend engineering, database internals, and distributed systems.">
   <meta property="og:url" content="https://avishkar-004.github.io/">
   <meta property="og:site_name" content="Avishkar Pawar Portfolio">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Avishkar Pawar — Systems & AI/ML Engineer">
-  <meta name="twitter:description" content="Building production-grade distributed systems, databases, and AI/ML infrastructure from scratch.">
-  <meta name="twitter:image" content="https://avishkar-004.github.io/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Avishkar Pawar | M.Tech Computer Science, IIT Dharwad">
+  <meta name="twitter:description" content="M.Tech Computer Science student at IIT Dharwad focused on backend engineering, database internals, and distributed systems.">
 
-  <title>Avishkar Pawar | Systems & AI/ML Engineer</title>
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Avishkar Pawar",
+  "url": "https://avishkar-004.github.io/",
+  "sameAs": [
+    "https://github.com/avishkar-004",
+    "https://www.linkedin.com/in/avishkarpawar",
+    "https://www.credly.com/users/avishkar-pawar.3cf03fe8"
+  ],
+  "jobTitle": "M.Tech Computer Science Student",
+  "affiliation": {
+    "@type": "EducationalOrganization",
+    "name": "Indian Institute of Technology Dharwad"
+  },
+  "alumniOf": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "MIT Academy of Engineering"
+    }
+  ],
+  "knowsAbout": [
+    "Distributed Systems",
+    "Database Internals",
+    "C++",
+    "Java",
+    "Python",
+    "System Design",
+    "Kafka",
+    "gRPC",
+    "Kubernetes"
+  ]
+}
+  </script>
+
+  <title>Avishkar Pawar | M.Tech Computer Science, IIT Dharwad</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 
-  <!-- Preconnect hints for fonts -->
+  <!-- Preconnect hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-  <!-- Google Fonts: Inter + JetBrains Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome 6.4 — local copy (works on file://) with CDN fallback -->
+  <!-- Font Awesome (local + CDN fallback) -->
   <link rel="stylesheet" href="css/fontawesome/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============================================
-       TERMINAL BOOT ANIMATION OVERLAY
-  ============================================= -->
-  <div class="terminal-boot" id="terminal-boot">
-    <div class="terminal-window boot-window">
-      <div class="terminal-header">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="terminal-title">avishkar@portfolio ~ init</span>
-      </div>
-      <div class="terminal-body" id="boot-output"></div>
-    </div>
-  </div>
-
-  <!-- ============================================
-       CLI OVERLAY (hidden, toggled with backtick)
-  ============================================= -->
-  <div class="cli-overlay" id="cli-overlay">
-    <div class="terminal-window cli-window">
-      <div class="terminal-header">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="terminal-title">avishkar@portfolio ~ cli</span>
-        <button class="cli-close-btn" id="cli-close" aria-label="Close terminal">&times;</button>
-      </div>
-      <div class="terminal-body cli-body">
-        <div class="cli-output" id="cli-output">
-          <div class="cli-line">Welcome to Avishkar's interactive portfolio CLI.</div>
-          <div class="cli-line">Type <span class="cli-cmd">help</span> for available commands.</div>
-          <div class="cli-line">&nbsp;</div>
-        </div>
-        <div class="cli-input-line">
-          <span class="cli-prompt">visitor@portfolio:~$</span>
-          <input type="text" class="cli-input" id="cli-input" autocomplete="off" spellcheck="false" autofocus>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+  <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Page scroll progress"></div>
 
   <!-- Navigation -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <a href="#home" class="logo" aria-label="Avishkar Pawar — Home">AP<span class="logo-accent">.</span></a>
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="Avishkar Pawar — Home">
+        <span class="logo-mark">AP</span><span class="logo-dot" aria-hidden="true"></span>
+      </a>
 
       <ul class="nav-menu" id="nav-menu">
         <li><a href="#home" class="nav-link">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#systems" class="nav-link">Projects</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#skills" class="nav-link">Technical focus</a></li>
+        <li><a href="#achievements" class="nav-link">Honors</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-          <i class="fas fa-moon"></i>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
         </button>
-        <button class="terminal-btn" id="terminal-btn" aria-label="Open terminal">
-          <i class="fas fa-terminal"></i>
-        </button>
-        <a href="resumes/Avishkar_Pawar_SDE_Resume.pdf" class="btn-nav" id="resume-link" download aria-label="Download resume">
-          Resume <i class="fas fa-arrow-down"></i>
+        <a href="resumes/Avishkar_Pawar_SDE_Resume.pdf" class="btn btn-primary btn-sm" id="resume-link" download aria-label="Download resume">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i> Resume
         </a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
   <main>
 
     <!-- ============================================
-         HERO — Split layout with gradient orbs
+         HERO — Clean, typography-driven
     ============================================= -->
-    <section class="hero" id="home">
-      <!-- Animated gradient orbs -->
-      <div class="hero-bg" aria-hidden="true">
-        <div class="gradient-orb orb-1"></div>
-        <div class="gradient-orb orb-2"></div>
-        <div class="gradient-orb orb-3"></div>
-      </div>
-
-      <div class="container">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-container">
         <div class="hero-content">
-          <span class="hero-badge">
-            <span class="badge-dot" aria-hidden="true"></span>
-            Available for Opportunities
-          </span>
-
-          <h1 class="hero-title">
-            <span class="line">Hi, I'm</span>
-            <span class="line gradient-text" id="name">Avishkar Pawar</span>
+          <p class="hero-kicker">M.Tech CSE · IIT Dharwad</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-name" id="name">Avishkar Pawar</span>
           </h1>
-
-          <div class="hero-roles" aria-live="polite">
-            <span id="typing-text"></span><span class="cursor-blink" aria-hidden="true">|</span>
-          </div>
-
-          <p class="hero-desc" id="bio"></p>
+          <p class="hero-role" id="typing-text">M.Tech student focused on systems and backend engineering</p>
+          <p class="hero-description" id="bio"></p>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">View My Work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#contact" class="btn btn-outline">Get in Touch <i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <a href="#systems" class="btn btn-primary">Explore projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="mailto:avishkarpawar004@gmail.com" class="btn btn-outline">Get in touch</a>
           </div>
 
           <div class="hero-social" id="social-links">
-            <!-- JS populates social links from data.js -->
+            <!-- Populated by JS -->
           </div>
-        </div>
 
-        <div class="hero-visual">
-          <!-- Stat cards in a staggered 2x2 grid -->
-          <div class="stat-grid">
-            <div class="stat-card stat-highlight" data-tilt>
-              <div class="stat-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
-              <span class="stat-number">AIR 3124</span>
+          <div class="hero-stats" aria-label="Selected academic highlights">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-gate">AIR 3124</span>
               <span class="stat-label">GATE 2026</span>
             </div>
-            <div class="stat-card" data-tilt>
-              <div class="stat-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
-              <span class="stat-number" id="stat-cgpa">9.24</span>
-              <span class="stat-label">CGPA</span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-cgpa">9.24</span>
+              <span class="stat-label">B.Tech CGPA</span>
             </div>
-            <div class="stat-card" data-tilt>
-              <div class="stat-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></div>
-              <span class="stat-number" id="stat-projects">7+</span>
-              <span class="stat-label">Projects</span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-projects">3</span>
+              <span class="stat-label">Systems projects</span>
             </div>
-            <div class="stat-card" data-tilt>
-              <div class="stat-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
-              <span class="stat-number" id="stat-certs">8+</span>
-              <span class="stat-label">Certifications</span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-internships">3</span>
+              <span class="stat-label">Internships</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="scroll-hint" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
       </div>
     </section>
 
     <!-- ============================================
-         ABOUT — Bento Grid Layout
+         EDUCATION — Academic background
     ============================================= -->
-    <section class="section" id="about">
+    <section class="section" id="education" aria-labelledby="education-title">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">01 / About</span>
-          <h2 class="section-title">Get to know me</h2>
-        </div>
+        <header class="section-header">
+          <span class="section-tag">01</span>
+          <h2 id="education-title" class="section-title">Education</h2>
+          <p class="section-subtitle">Computer Science and Engineering at IIT Dharwad, following undergraduate study in Computer Engineering.</p>
+        </header>
 
-        <div class="bento-grid">
-          <!-- Bio card (spans 2 columns) -->
-          <div class="bento-card bento-lg" id="about-bio-card">
-            <h3>About Me</h3>
-            <p id="about-bio"><!-- JS fills from data.js --></p>
-          </div>
-
-          <!-- Education card -->
-          <div class="bento-card" id="education-card">
-            <div class="bento-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
-            <div id="education-details">
-              <!-- JS fills from data.js -->
-            </div>
-          </div>
-
-          <!-- GATE Journey Comparison card -->
-          <div class="bento-card bento-gate" id="gate-card">
-            <h3>GATE Journey</h3>
-            <div class="gate-comparison">
-              <div class="gate-year gate-prev">
-                <span class="gate-year-label">2025</span>
-                <span class="gate-rank">AIR 9860</span>
-                <span class="gate-score">Score: 453</span>
-              </div>
-              <div class="gate-arrow" aria-hidden="true">
-                <i class="fas fa-arrow-right"></i>
-              </div>
-              <div class="gate-year gate-current">
-                <span class="gate-year-label">2026</span>
-                <span class="gate-rank">AIR 3124</span>
-                <span class="gate-score">Score: 601</span>
-              </div>
-            </div>
-            <p class="gate-improvement">3x rank improvement</p>
-          </div>
-
-          <!-- Code snippet card -->
-          <div class="bento-card bento-code" aria-label="Code snippet showcasing GATE 2026 data">
-            <div class="code-header" aria-hidden="true">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="code-filename">about.js</span>
-            </div>
-            <pre class="code-content"><code><span class="kw">const</span> <span class="var">avishkar</span> = {
-  <span class="key">role</span>: <span class="str">"Systems Engineer"</span>,
-  <span class="key">languages</span>: [<span class="str">"C++"</span>, <span class="str">"Java"</span>, <span class="str">"Python"</span>],
-  <span class="key">gate</span>: { <span class="key">air</span>: <span class="num">3124</span>, <span class="key">score</span>: <span class="num">601</span> },
-  <span class="key">cgpa</span>: <span class="num">9.24</span>,
-  <span class="key">projects</span>: <span class="num">7</span>,
-  <span class="key">passion</span>: <span class="str">"Building from scratch"</span>,
-};</code></pre>
-          </div>
-
-          <!-- Skills card (full width) -->
-          <div class="bento-card bento-full" id="skills-card">
-            <h3>Tech Stack</h3>
-            <div id="skills-grid">
-              <!-- JS fills with pill-shaped skill tags grouped by category -->
-            </div>
-          </div>
+        <div class="education-grid" id="education-grid">
+          <!-- Populated by JS -->
         </div>
       </div>
     </section>
 
     <!-- ============================================
-         PROJECTS — Featured projects with filter
+         SYSTEMS WORK — Deep-dive project cards
     ============================================= -->
-    <section class="section" id="projects">
+    <section class="section" id="systems" aria-labelledby="systems-title">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">02 / Work</span>
-          <h2 class="section-title">Featured Projects</h2>
-        </div>
+        <header class="section-header">
+          <span class="section-tag">02</span>
+          <h2 id="systems-title" class="section-title">Selected Projects</h2>
+          <p class="section-subtitle">Selected projects in database internals, distributed messaging, and vector search.</p>
+        </header>
 
-        <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-btn" data-filter="distributed-systems" role="tab" aria-selected="false">Systems</button>
-          <button class="filter-btn" data-filter="ai-ml" role="tab" aria-selected="false">AI / ML</button>
-          <button class="filter-btn" data-filter="full-stack" role="tab" aria-selected="false">Full Stack</button>
-        </div>
-
-        <div class="projects-grid" id="projects-grid" role="tabpanel">
-          <!-- JS creates project cards from data.js -->
+        <div class="systems-grid" id="systems-grid">
+          <!-- Populated by JS -->
         </div>
       </div>
     </section>
 
     <!-- ============================================
-         EXPERIENCE — Timeline
+         EXPERIENCE — Timeline with impact metrics
     ============================================= -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">03 / Journey</span>
-          <h2 class="section-title">Work Experience</h2>
-        </div>
+        <header class="section-header">
+          <span class="section-tag">03</span>
+          <h2 id="experience-title" class="section-title">Experience</h2>
+          <p class="section-subtitle">Backend-focused internships with measurable impact on throughput, automation, and system reliability.</p>
+        </header>
 
-        <div class="timeline" id="timeline">
-          <!-- JS fills from data.js -->
+        <div class="timeline" id="timeline" role="list" aria-label="Work experience timeline">
+          <!-- Populated by JS -->
         </div>
       </div>
     </section>
 
     <!-- ============================================
-         ACHIEVEMENTS & CERTIFICATIONS
+         SKILLS — Domain-organized for backend roles
     ============================================= -->
-    <section class="section" id="achievements">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">04 / Recognition</span>
-          <h2 class="section-title">Achievements & Certifications</h2>
-        </div>
+        <header class="section-header">
+          <span class="section-tag">04</span>
+          <h2 id="skills-title" class="section-title">Technical Focus</h2>
+          <p class="section-subtitle">Tools and concepts applied across systems projects and engineering experience.</p>
+        </header>
 
-        <div class="achievements-grid" id="achievements-grid">
-          <!-- JS fills from data.js -->
+        <div class="skills-grid" id="skills-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         ACHIEVEMENTS — Recognition & Certifications
+    ============================================= -->
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag">05</span>
+          <h2 id="achievements-title" class="section-title">Honors & Certifications</h2>
+        </header>
+
+        <div class="achievements-section" id="achievements-grid">
+          <!-- Populated by JS -->
         </div>
 
         <h3 class="subsection-title">Certifications</h3>
-
-        <div class="certs-grid" id="certifications-slider">
-          <!-- JS fills from data.js -->
+        <div class="certs-grid" id="certifications-grid">
+          <!-- Populated by JS -->
         </div>
       </div>
     </section>
 
     <!-- ============================================
-         CONTACT — Centered, bold
+         CONTACT — Direct, professional
     ============================================= -->
-    <section class="section" id="contact">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">05 / Connect</span>
-          <h2 class="section-title">Let's Work Together</h2>
-        </div>
+        <header class="section-header">
+          <span class="section-tag">06</span>
+          <h2 id="contact-title" class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">I'm actively seeking backend and distributed systems engineering roles. Available for full-time opportunities.</p>
+        </header>
 
-        <div class="contact-center">
-          <p class="contact-desc">I'm currently looking for opportunities in distributed systems, backend engineering, and AI/ML infrastructure.</p>
-
-          <div class="contact-buttons">
+        <div class="contact-content">
+          <div class="contact-primary">
             <a href="mailto:avishkarpawar004@gmail.com" class="btn btn-primary btn-lg">
               <i class="fas fa-envelope" aria-hidden="true"></i> Email Me
             </a>
-            <a href="https://www.linkedin.com/in/avishkarpawar" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
-              <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+            <p class="contact-email">avishkarpawar004@gmail.com</p>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/avishkarpawar" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+              <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/avishkar-004" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
-              <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            <a href="https://github.com/avishkar-004" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.credly.com/users/avishkar-pawar.3cf03fe8" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Credly">
+              <i class="fas fa-certificate" aria-hidden="true"></i>
+              <span>Credly</span>
             </a>
           </div>
 
-          <div class="contact-info-row">
-            <div class="contact-chip">
-              <i class="fas fa-envelope" aria-hidden="true"></i> avishkarpawar004@gmail.com
-            </div>
-            <div class="contact-chip">
-              <i class="fas fa-phone" aria-hidden="true"></i> +91-8623005430
-            </div>
-            <div class="contact-chip">
-              <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Pune, India
-            </div>
+          <div class="contact-meta">
+            <span class="meta-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> India</span>
+            <span class="meta-item"><i class="fas fa-clock" aria-hidden="true"></i> Available immediately</span>
+            <span class="meta-item"><i class="fas fa-globe" aria-hidden="true"></i> Open to relocation</span>
           </div>
         </div>
       </div>
@@ -377,21 +302,29 @@
 
   <!-- Footer -->
   <footer class="footer" role="contentinfo">
-    <div class="container">
-      <p>&copy; 2026 Avishkar Pawar</p>
-      <p>Press <kbd>`</kbd> for terminal mode</p>
+    <div class="container footer-container">
+      <p class="copyright">&copy; 2026 Avishkar Pawar</p>
     </div>
   </footer>
 
   <!-- Back to Top -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
+
+  <!-- Project Detail Modal -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-overlay" aria-hidden="true"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/animations.js"></script>
-
 </body>
 </html>
